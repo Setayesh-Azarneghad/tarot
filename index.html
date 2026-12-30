@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فال تاروت و اوراکل</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+</head>
+<body>
+  <div id="root">در حال بارگذاری... بار اول کمی طول می‌کشد.</div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js";
+
+    const files = {
+      "app.py": { url: "./app.py" },
+      "data.py": { url: "./data.py" },
+    };
+    const pad = (i) => String(i).padStart(2, "0");
+    for (let i = 0; i < 22; i++) files[`cards/m${pad(i)}.jpg`] = { url: `./cards/m${pad(i)}.jpg` };
+    for (const s of ["w", "c", "s", "p"])
+      for (let i = 1; i <= 14; i++) files[`cards/${s}${pad(i)}.jpg`] = { url: `./cards/${s}${pad(i)}.jpg` };
+
+    mount(
+      { entrypoint: "app.py", files, requirements: ["pillow"] },
+      document.getElementById("root")
+    );
+  </script>
+</body>
+</html>
